@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import type { FocusEvent, KeyboardEvent } from "react";
+import type { KeyboardEvent } from "react";
 
 import claudeIcon from "@lobehub/icons-static-svg/icons/claude.svg?raw";
 import geminiIcon from "@lobehub/icons-static-svg/icons/gemini.svg?raw";
@@ -102,10 +102,12 @@ export function AskAiMenu() {
     openMenu(event.key === "ArrowDown" ? "first" : "last");
   };
 
-  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-      setOpen(false);
-    }
+  const handleBlur = () => {
+    requestAnimationFrame(() => {
+      if (!rootRef.current?.contains(document.activeElement)) {
+        setOpen(false);
+      }
+    });
   };
 
   const handleRootKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -179,10 +181,7 @@ export function AskAiMenu() {
                 }}
                 role="menuitem"
                 href={service.url}
-                target="_blank"
-                rel="noopener noreferrer"
                 title={service.name}
-                onClick={() => closeMenu()}
               >
                 <span
                   className="ai-menu__icon"
