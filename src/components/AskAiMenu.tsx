@@ -38,7 +38,7 @@ function SparklesIcon() {
   );
 }
 
-export function AskAiMenu() {
+export default function AskAiMenu() {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -46,12 +46,13 @@ export function AskAiMenu() {
   const itemRefs = useRef<Array<HTMLAnchorElement | null>>([]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) return undefined;
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-      }
+      const { target } = event;
+      if (target instanceof Node && rootRef.current?.contains(target)) return;
+
+      setOpen(false);
     };
 
     document.addEventListener("pointerdown", handlePointerDown);
@@ -138,7 +139,7 @@ export function AskAiMenu() {
 
     event.preventDefault();
 
-    const currentIndex = items.indexOf(document.activeElement as HTMLAnchorElement);
+    const currentIndex = items.findIndex((item) => item === document.activeElement);
     const direction = event.key === "ArrowDown" ? 1 : -1;
     const nextIndex =
       currentIndex < 0 ? 0 : (currentIndex + direction + items.length) % items.length;
