@@ -4,7 +4,9 @@ node_modules
 
 # build
 dist
-.astro
+.void
+.cloudflare
+.void-wrangler.jsonc
 
 # testing
 coverage

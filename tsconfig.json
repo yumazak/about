@@ -1,9 +1,16 @@
 {
-  "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"],
+  "extends": "./.void/tsconfig.json",
+  "include": ["**/*"],
+  "exclude": ["dist", "node_modules"],
   "compilerOptions": {
+    "strict": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
-    "jsxImportSource": "react"
+    "types": ["vite-plus/client"],
+    "skipLibCheck": true,
+    "noEmit": true
   }
 }
